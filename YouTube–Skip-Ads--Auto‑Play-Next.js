@@ -47,7 +47,6 @@ function buildMenu() {
         () => toggle('muteDuringAds')
     );
 }
-
 function toggle(key) {
     const newVal = !getOption(key);
     setOption(key, newVal);
@@ -57,6 +56,7 @@ function toggle(key) {
     location.reload();
 }
 buildMenu();
+
 /* ------------------------------------------------------------------
    2️⃣  FUNCIÓN DE SALTO DE ANUNCIOS
    ------------------------------------------------------------------ */
@@ -66,6 +66,7 @@ function clickButton(selector) {
     return false;
 }
 
+// Intenta cerrar/omitir cualquier anuncio visible
 function trySkipAd() {
     // 1️⃣ Botón “Skip Ad” (bumper o mid‑roll)
     if (clickButton('.ytp-ad-skip-button.ytp-button')) {
@@ -113,6 +114,11 @@ function muteIfRequested() {
    4️⃣  OBSERVADOR GLOBAL PARA DETECTAR ANUNCIOS
    ------------------------------------------------------------------ */
 let skipInterval = null;
+function startSkipping() {
+    if (skipInterval) clearInterval(skipInterval);
+    skipInterval = setInterval(() => {
+        const adPresent = !!document.querySelector('.ad-showing, .ytp-ad-player-overlay, .ad-interrupting');
+        if (!adPresent) return;               // nada que hacer
 
         // Silenciar (si está activado)
         muteIfRequested();
